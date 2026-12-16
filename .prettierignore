@@ -1,0 +1,7 @@
+node_modules/
+dist/
+coverage/
+.idea/
+*.tsbuildinfo
+package-lock.json
+public/mockServiceWorker.js
