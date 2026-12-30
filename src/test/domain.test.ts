@@ -150,7 +150,7 @@ describe("configuration validation", () => {
     { methods: [] },
     { metrics: ["missing"] },
     { sampleLimit: 0 },
-    { sampleLimit: 101 },
+    { sampleLimit: 501 },
     { sampleLimit: 1.5 },
   ])("rejects invalid configuration %j", (change) =>
     expect(

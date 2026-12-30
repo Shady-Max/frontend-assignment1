@@ -1,6 +1,10 @@
 node_modules/
 dist/
 coverage/
+/output/
+/tmp/
+# Keep large profiling exports and screenshots locally.
+/assignment-2/evidence/
 /docs/*
 !/docs/architecture.md
 !/docs/requirements.md

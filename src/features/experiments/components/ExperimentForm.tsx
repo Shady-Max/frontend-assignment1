@@ -70,7 +70,7 @@ export function ExperimentForm({
         );
       })}
       <TextField
-        label="Sample count (1–100)"
+        label="Sample count (1–500)"
         type="number"
         value={value.sampleLimit}
         onChange={(e) => change("sampleLimit", Number(e.target.value))}

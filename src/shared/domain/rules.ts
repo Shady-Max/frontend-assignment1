@@ -25,9 +25,9 @@ export function validateConfig(c: Config, resources: Resource[]): string[] {
   if (
     !Number.isInteger(c.sampleLimit) ||
     c.sampleLimit < 1 ||
-    c.sampleLimit > 100
+    c.sampleLimit > 500
   )
-    errors.push("Sample count must be an integer between 1 and 100.");
+    errors.push("Sample count must be an integer between 1 and 500.");
   if (c.models?.includes("vit") && c.methods?.includes("gradcam"))
     errors.push(
       "Grad-CAM requires a CNN model. Use Integrated Gradients, LIME, or Occlusion with ViT.",

@@ -17,19 +17,19 @@ The project demonstrates feature-based frontend architecture, component design p
 
 ## Technology stack
 
-| Technology | Purpose |
-| --- | --- |
-| React, TypeScript | Component-based frontend development |
-| Vite | Development server and production build |
-| Material UI | User interface components and theming |
-| React Router | Navigation and protected routes |
-| Redux Toolkit | Global application state |
-| RTK Query | API requests, caching, invalidation, and polling |
-| Mock Service Worker (MSW) | Simulated REST API |
-| LocalStorage | Browser-based persistence |
-| Recharts | Data visualization |
-| Vitest, React Testing Library | Automated testing |
-| ESLint | Static code analysis |
+| Technology                    | Purpose                                          |
+| ----------------------------- | ------------------------------------------------ |
+| React, TypeScript             | Component-based frontend development             |
+| Vite                          | Development server and production build          |
+| Material UI                   | User interface components and theming            |
+| React Router                  | Navigation and protected routes                  |
+| Redux Toolkit                 | Global application state                         |
+| RTK Query                     | API requests, caching, invalidation, and polling |
+| Mock Service Worker (MSW)     | Simulated REST API                               |
+| LocalStorage                  | Browser-based persistence                        |
+| Recharts                      | Data visualization                               |
+| Vitest, React Testing Library | Automated testing                                |
+| ESLint                        | Static code analysis                             |
 
 ## Getting started
 
@@ -76,13 +76,13 @@ The predefined Grad-CAM option is incompatible with ViT. Dataset mismatches prod
 
 XAIBench uses feature-based architecture with internal layers and Container/Presenter separation on key screens.
 
-| Module | Responsibility |
-| --- | --- |
+| Module         | Responsibility                                               |
+| -------------- | ------------------------------------------------------------ |
 | Authentication | Profile selection, session restoration, and route protection |
-| Dashboard | Derived statistics and execution status visualization |
-| Projects | Research project management |
-| Experiments | Configuration, validation, execution, and history |
-| Results | Aggregate visualization and comparison |
+| Dashboard      | Derived statistics and execution status visualization        |
+| Projects       | Research project management                                  |
+| Experiments    | Configuration, validation, execution, and history            |
+| Results        | Aggregate visualization and comparison                       |
 
 ```mermaid
 flowchart TD
@@ -122,7 +122,22 @@ npm run build
 
 The test suite covers profile isolation and restoration, project and experiment management, configuration validation, execution lifecycle, reload recovery, deterministic results, comparison, persistence, and RTK Query cache updates.
 
-Recorded verification: typecheck, lint, and production build pass; all 36 automated tests pass. Browser checks covered the main research workflow, profile switching, reload recovery, theme persistence, controlled failure, and cancellation. The production build reports a bundle-size advisory.
+Assignment 1 recorded verification: typecheck, lint, and production build passed; all 36 automated tests passed. Browser checks covered the main research workflow, profile switching, reload recovery, theme persistence, controlled failure, and cancellation. The production build reported a bundle-size advisory.
+
+## Assignment 2 performance
+
+Results includes a virtualized sample table for execution A,
+with the existing metric/model/method filters, score sorting, and record details.
+Sample records are generated on demand from the saved execution configuration
+using the same values as the aggregate results; only aggregates remain persisted.
+The maximum sample count is now 500. Two models × two methods × 500 samples
+produce 2,000 table records for each selected metric.
+
+See [the baseline guide](assignment-2/BASELINE.md) for dataset setup, actual
+measurements, evidence, verification, and remaining React DevTools Profiler steps.
+The baseline is preserved in a separate directory. This working branch now includes
+memoization, sample-table virtualization, and lazy routes. See
+[optimization results and profiling instructions](assignment-2/OPTIMIZATION.md).
 
 ## Limitations
 

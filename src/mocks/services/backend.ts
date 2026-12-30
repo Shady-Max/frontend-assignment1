@@ -8,6 +8,7 @@ import type {
 import { isActive, validateConfig } from "../../shared/domain/rules";
 import { resources } from "../data/resources";
 import { reconcile } from "../simulator/reconcile";
+import { generateSampleRecords } from "./results";
 
 export class ApiError extends Error {
   constructor(
@@ -195,6 +196,14 @@ export class Backend {
       }
       const run = runs.find((r) => r.id === key);
       check(run, 404, "Execution not found in this profile.");
+      if (action === "records" && method === "GET") {
+        check(
+          run.status === "Completed",
+          409,
+          "Sample records are available after completion.",
+        );
+        return generateSampleRecords(run.configuration);
+      }
       if (action === "results") {
         check(
           run.status === "Completed",

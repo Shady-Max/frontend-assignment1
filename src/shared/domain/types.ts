@@ -55,6 +55,20 @@ export interface Results {
   aggregates: Aggregate[];
 }
 
+export interface SampleRecord {
+  id: string;
+  sample: number;
+  model: string;
+  method: string;
+  metric: string;
+  value: number;
+}
+
+export interface SampleRecords {
+  synthetic: true;
+  records: SampleRecord[];
+}
+
 export interface Run {
   id: string;
   experimentId: string;

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
 import {
   Avatar,
@@ -22,7 +22,7 @@ import { setUser, useLogoutMutation } from "../../features/auth";
 import { useExecutions } from "../../features/experiments";
 import { useSetThemeMutation, useThemeQuery } from "../../shared/theme/api";
 import { useFeedback } from "../../shared/hooks/useFeedback";
-import { errorMessage } from "../../shared/components/common";
+import { AsyncState, errorMessage } from "../../shared/components/common";
 import { baseApi } from "../../shared/api/baseApi";
 import type { RunStatus } from "../../shared/domain/types";
 
@@ -184,7 +184,9 @@ export function WorkspaceLayout() {
           </Stack>
         </Box>
         <Box component="main" className="page-content">
-          <Outlet />
+          <Suspense fallback={<AsyncState loading />}>
+            <Outlet />
+          </Suspense>
         </Box>
         <Box component="footer" className="footer">
           <span>XAIBench · Synthetic research demonstration</span>

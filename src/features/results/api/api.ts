@@ -1,5 +1,5 @@
 import { baseApi } from "../../../shared/api/baseApi";
-import type { Results } from "../../../shared/domain/types";
+import type { Results, SampleRecords } from "../../../shared/domain/types";
 
 export const resultsApi = baseApi.injectEndpoints({
   endpoints: (b) => ({
@@ -7,7 +7,11 @@ export const resultsApi = baseApi.injectEndpoints({
       query: (id) => `/runs/${id}/results`,
       providesTags: ["Results"],
     }),
+    sampleRecords: b.query<SampleRecords, string>({
+      query: (id) => `/runs/${id}/records`,
+      providesTags: ["Results"],
+    }),
   }),
 });
 
-export const { useResultsQuery } = resultsApi;
+export const { useResultsQuery, useSampleRecordsQuery } = resultsApi;

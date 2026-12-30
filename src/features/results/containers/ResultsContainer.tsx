@@ -19,6 +19,7 @@ import {
   formatDate,
 } from "../../../shared/components/common";
 import { ResultsView } from "../components/ResultsView";
+import { SampleRecordsContainer } from "./SampleRecordsContainer";
 
 export function ResultsContainer() {
   const [params, setParams] = useSearchParams();
@@ -179,6 +180,14 @@ export function ResultsContainer() {
             ) : (
               <ResultsView rows={rows} metric={name(activeMetric)} />
             )}
+            <SampleRecordsContainer
+              key={selected.id}
+              runId={selected.id}
+              metric={activeMetric}
+              model={model}
+              method={method}
+              resources={resources.data ?? []}
+            />
           </>
         )
       )}
